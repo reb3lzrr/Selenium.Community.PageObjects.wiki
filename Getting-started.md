@@ -1,5 +1,3 @@
-# Getting started
-
 In the getting started, we'll be making a simple PageObject for Google's search page
 
 
