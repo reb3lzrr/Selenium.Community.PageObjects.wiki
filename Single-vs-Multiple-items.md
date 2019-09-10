@@ -8,7 +8,7 @@ When dealing with a single item property, the `PageObjectFactory` expects at lea
 
 When the `PageObjectFactory` encounters a member of type `IEnumerable<>` it always returns a live representation of the found Elements. It will never throw a `NoSuchElementException`, instead it'll simply fill the member with an empty collection.
 
-This can be problematic when the test code executes faster than the page itself, like when you're executing a search. It could be possible that the results have not yet come back, while the test already drew the conclusion that no results match your search query. 
+This can be problematic when the test code executes faster than the page itself, like when you're executing a search; It could be possible that the results have not yet loaded yet, while the test already drew the conclusion that no results match your search query. 
 
 It'll require an additional explicit condition to make sure the test is blocking and in-sync with the page. The `WaitUntil` extension method is provided to do just that.
 
