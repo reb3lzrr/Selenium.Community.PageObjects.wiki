@@ -2,12 +2,15 @@ In the getting started, we'll be making a simple PageObject for Google's search 
 
 
 ### 1. Declare PageObject
-Start by declaring a PageObject using the `FindsByAttribute`
+Start by declaring a PageObject using the `FindsByAttribute`. Both single items such as the `SearchBar` as multiple items are supported.
 ```csharp
 public class GoogleSearch
 {
     [FindsBy(How.Name, "q")] 
     public IWebElement SearchBar { get; set; } 
+
+    [FindsBy(How.CssSelector, "ul > li > div.suggestions-inner-container")]
+    public IEnumerable<IWebElement> Suggestions { get; set; }
 }
 ```
 ### 2. Call InitElements
