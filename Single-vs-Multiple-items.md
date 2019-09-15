@@ -1,4 +1,4 @@
-The `PageObjectFactory` allows the user to decorate a both a single item (`IWebElement`) as multiple items (`IEnumerable<IWebElement>`) with the `FindsByAttribute`. Even though they are decorated with the same attribute, interaction will be different.
+The `PageObjectFactory` allows the user to decorate a both a single item (`IWebElement`) as well as multiple items (`IEnumerable<IWebElement>`) with the `FindsByAttribute`. Even though they are decorated with the same attribute, interaction will be different.
 
 ### Single item
 
