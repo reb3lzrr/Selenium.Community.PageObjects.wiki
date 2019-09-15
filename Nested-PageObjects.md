@@ -4,7 +4,7 @@ Previously, PageObjects have been flat, which imposed challenges when PageObject
 
 A nested PageObject is marked and detected with Selenium's interface `IWrapsElement`.  
 
-When `PageObjectFactory.InitElements()` is called on a PageObject, on the parent, the child PageObject will also be instantiated and populate. However, the factory's scope is now limited to the `ByAttribute` on the parent's member.
+When `PageObjectFactory.InitElements()` is called, child PageObjects will also be instantiated and populated. However, the factory's scope is now limited to the `ByAttribute` on the parent's member.
 
 ### Example
 
