@@ -44,3 +44,10 @@ public class NuGetPageObject
     }
 }
 ```
+
+### Constructor parameters
+As shown in the example, nested PageObjects can have parameters in their constructor. This gives the programmer the freedom to -for example- wait Explicitly for something to happen or not happen. The list of supported types are:
+
+* `IWebElement`
+* `ISearchContext`
+* `IWebDriver`
