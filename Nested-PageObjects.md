@@ -1,4 +1,4 @@
-Previously, PageObjects have been flat, which imposed challenges when PageObjects got a little complicated.  `Selenium.Community.PageObjects` allows the programmer to make nested PageObjects, increasing readability and encapsulation.
+Previously, PageObjects have been flat, which imposed challenges when PageObjects got a little complicated.  `Selenium.Community.PageObjects` allows the programmer to make nested PageObjects, increasing readability and improving encapsulation.
 
 ## Overview
 
