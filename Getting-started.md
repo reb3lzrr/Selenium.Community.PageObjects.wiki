@@ -1,20 +1,24 @@
 In the getting started, we'll be making a simple PageObject for Google's search page
 
+### 1. Install NuGet package
 
-### 1. Declare PageObject
-Start by declaring a PageObject using the `FindsByAttribute`. Both single items such as the `SearchBar` as multiple items are supported.
-```csharp
-public class GoogleSearch
-{
-    [FindsBy(How.Name, "q")] 
-    public IWebElement SearchBar { get; set; } 
+Install [Selenium.Community.PageObjects](https://www.nuget.org/packages/Selenium.Community.PageObjects/) NuGet package
 
-    [FindsBy(How.CssSelector, "ul > li > div.suggestions-inner-container")]
-    public IEnumerable<IWebElement> Suggestions { get; set; }
-}
-```
-### 2. Call InitElements
-Initialize the PageObject using the `PageObjectFactory`
+### 2. Declare PageObject
+
+Start by creating a class which will act as your PageObject, decorate its members using the `FindsByAttribute`.  
+
+Supported types are:
+
+- `IWebElement`
+- `IEnumerable<IWebElement>`, for more information see the [Single vs Multiple items](https://github.com/reb3lzrr/Selenium.Community.PageObjects/wiki/Single-vs-Multiple-items) wiki article
+
+- `IWrapsElement` / `IEnumerable<IWrapsElement>`, for more information see the [Nested PageObjects](https://github.com/reb3lzrr/Selenium.Community.PageObjects/wiki/Nested-PageObjects) wiki article
+
+### 3. Call PageObjectFactory.InitElements()
+
+Initialize the PageObject using the `PageObjectFactory`, the members decorated with the `FindsByAttruibute` will be wired to the desired element in the browser. 
+
 ```csharp
 webDriver.Url = "https://google.com";
 var pageObjectFactory = new PageObjectFactory(webDriver);
@@ -22,11 +26,14 @@ var pageObject = new GoogleSearch();
 pageObjectFactory.InitElements(pageObject);
 ```
 
-### 3. Let's go!
-The PageObject is now wired to Selenium's WebDriver and we can use it to write or read data
+### 4. Let's go!
+
+Use the PageObject; test, automate or whatever you desire without worrying about the infrastructure behind this PageObject.
+
 ```csharp
 pageObject.SearchBar.SendKeys("github");
 ```
+
 will result in
 
 ![Google](https://i.imgur.com/JZy7lL2.png)
