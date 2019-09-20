@@ -12,8 +12,17 @@ Supported types are:
 
 - `IWebElement`
 - `IEnumerable<IWebElement>`, for more information see the [Single vs Multiple items](https://github.com/reb3lzrr/Selenium.Community.PageObjects/wiki/Single-vs-Multiple-items) wiki article
-
 - `IWrapsElement` / `IEnumerable<IWrapsElement>`, for more information see the [Nested PageObjects](https://github.com/reb3lzrr/Selenium.Community.PageObjects/wiki/Nested-PageObjects) wiki article
+
+```csharp
+public class GoogleSearch
+{
+    [FindsBy(How.Name, "q")] 
+    public IWebElement SearchBar { get; set; } 
+    [FindsBy(How.CssSelector, "ul > li > div.suggestions-inner-container")]
+    public IEnumerable<IWebElement> Suggestions { get; set; }
+}
+```
 
 ### 3. Call PageObjectFactory.InitElements()
 
