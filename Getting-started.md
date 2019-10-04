@@ -6,9 +6,9 @@ Install [Selenium.Community.PageObjects](https://www.nuget.org/packages/Selenium
 
 ### 2. Declare PageObject
 
-Start by creating a class which will act as your PageObject, decorate its members using the `FindsByAttribute`.  
+Start by creating a class which will act as your PageObject and mark its fields or properties with a `FindsByAttribute`. This attribute will tell the `PageObjectFactory` how the corresponding WebElements can be located, these members not need to be public, which increases encapsulation. 
 
-Supported types are:
+Supported methods are finding by Id, Name, TagName, ClassName, CssSelector, LinkText, PartialLinkText or XPath. Custom implementations are supported by inheriting the `ByAttribute`. Members can be one of the following type
 
 - `IWebElement`
 - `IEnumerable<IWebElement>`, for more information see the [Single vs Multiple items](https://github.com/reb3lzrr/Selenium.Community.PageObjects/wiki/Single-vs-Multiple-items) wiki article
@@ -19,8 +19,9 @@ public class GoogleSearch
 {
     [FindsBy(How.Name, "q")] 
     public IWebElement SearchBar { get; set; } 
+    
     [FindsBy(How.CssSelector, "ul > li > div.suggestions-inner-container")]
-    public IEnumerable<IWebElement> Suggestions { get; set; }
+    private IEnumerable<IWebElement> Suggestions { get; set; }
 }
 ```
 
